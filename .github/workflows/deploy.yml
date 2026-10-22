@@ -1,10 +1,10 @@
-name: Deploy IVORY to GitHub Pages
+name: Deploy IVORY to Github Pages
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
+  workflor_dispatch:
 
 permissions:
   contents: read
@@ -22,14 +22,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
+      - name: Checkout Repositoryu
         uses: actions/checkout@v4
 
       - name: Setup Node.js Runtime
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
 
       - name: Install Dependencies
         run: npm install
@@ -37,8 +36,8 @@ jobs:
       - name: Build Production Static Bundle
         run: npm run build
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: Configure Github Pages
+        run: actions/configure-pages@v5
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
