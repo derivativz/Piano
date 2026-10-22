@@ -1,7 +1,3 @@
-/**
- * Generic keyboard binding data structures.
- */
-
 export type ManualZone = 'L' | 'U';
 
 export interface NoteBinding {
@@ -10,11 +6,30 @@ export interface NoteBinding {
   readonly zone?: ManualZone;
 }
 
-export type ChordQuality = 'maj' | 'min' | 'dim' | 'aug' | 'sus2' | 'sus4' | '7' | 'maj7' | 'm7' | 'add9' | '9';
+export type ChordQuality =
+  | 'maj'
+  | 'min'
+  | 'dim'
+  | 'aug'
+  | 'sus2'
+  | 'sus4'
+  | '5'
+  | '6'
+  | 'm6'
+  | '7'
+  | 'maj7'
+  | 'm7'
+  | 'mMaj7'
+  | 'm7b5'
+  | 'dim7'
+  | 'add9'
+  | '9'
+  | 'maj9'
+  | 'm9';
 
 export interface ChordBinding {
   readonly type: 'chord';
-  readonly root: number; // Root MIDI
+  readonly root: number;
   readonly quality: ChordQuality;
   readonly inversion: 0 | 1 | 2 | 3;
   readonly voicing: 'close' | 'open' | 'pianist';
@@ -51,9 +66,4 @@ export interface LayoutPreset {
   readonly name: string;
   readonly bindings: Record<string, KeyBinding>;
   readonly description: string;
-}
-
-export interface ResolvedNoteStrike {
-  readonly midis: number[];
-  readonly velocityDelta: number;
 }

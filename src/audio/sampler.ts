@@ -111,7 +111,8 @@ export class Sampler {
       try {
         let response: Response | null = null;
         if (cache) {
-          response = await cache.match(url);
+          const cached = await cache.match(url);
+          if (cached) response = cached;
         }
         if (!response) {
           const fetched = await fetch(url);
